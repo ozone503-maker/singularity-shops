@@ -1,10 +1,10 @@
 {
-  "note": "The Singularity Shops catalog. Merch bot fills price and checkout_link (Stripe) per product once Jessie approves prices. printify_draft_id is the unpublished Printify draft in shop 4867886. Empty checkout_link shows Opening soon.",
+  "note": "The Singularity Shops catalog. Merch bot fills price and checkout_link (Stripe) per product Jessie approved these prices 2026-12-27 night. printify_draft_id is the unpublished Printify draft in shop 4867886. Empty checkout_link shows Opening soon.",
   "products": [
     {
       "slot": "flagship-tee",
       "title": "Singularity Flagship Tee",
-      "price": "",
+      "price": "$17.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b32296ba2207fd3ec0d531e"
@@ -12,7 +12,7 @@
     {
       "slot": "pullover-hoodie",
       "title": "Singularity Pullover Hoodie",
-      "price": "",
+      "price": "$29.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229776c54c3a7b40a1c24"
@@ -20,7 +20,7 @@
     {
       "slot": "all-timelines-tee",
       "title": "Open Across All Timelines Tee",
-      "price": "",
+      "price": "$17.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b32297ea2207fd3ec0d532e"
@@ -28,7 +28,7 @@
     {
       "slot": "cosmic-bazaar-crewneck",
       "title": "Cosmic Bazaar Crewneck",
-      "price": "",
+      "price": "$25.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b322987e030c49df90a059d"
@@ -36,7 +36,7 @@
     {
       "slot": "tote",
       "title": "Singularity Tote",
-      "price": "",
+      "price": "$12.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b32298ea2207fd3ec0d5336"
@@ -44,7 +44,7 @@
     {
       "slot": "beanie",
       "title": "Singularity Beanie",
-      "price": "",
+      "price": "$19.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b32298f6c54c3a7b40a1c36"
@@ -52,7 +52,7 @@
     {
       "slot": "journal",
       "title": "Singularity Hardcover Journal",
-      "price": "",
+      "price": "$11.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b32299325b9c9123401a4e1"
@@ -60,7 +60,7 @@
     {
       "slot": "sticker",
       "title": "Singularity Holo Sticker",
-      "price": "",
+      "price": "$8.99",
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229979ea285700404e028"
