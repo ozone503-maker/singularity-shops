@@ -83,6 +83,17 @@ radial-gradient(circle at 30% 20%,rgba(255,255,255,.12),transparent 40%)}
 .tv p{margin:0 4px 10px;font-size:12.5px;color:var(--muted);line-height:1.35;flex:1}
 .hz{appearance:none;border:2px solid #111;border-radius:8px;padding:10px;font:400 18px Anton,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
 background:repeating-linear-gradient(-45deg,var(--tape) 0 10px,#e6bf00 10px 20px);color:#111;margin:0 4px;box-shadow:0 4px 0 #000}
+.mock{position:relative;width:78%;height:78%}
+.mock svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.mock .on{position:absolute;object-fit:cover;border-radius:3px}
+.m-sticker img{position:absolute;left:24%;top:6%;width:52%;border:5px solid #fff;border-radius:12px;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.m-sticker .holo{position:absolute;left:24%;top:6%;width:52%;height:88%;border-radius:12px;transform:rotate(-8deg);opacity:.3;
+background:linear-gradient(115deg,transparent 30%,#7fffe9 42%,#ff9de0 50%,#fff59b 58%,transparent 70%);background-size:250% 100%;animation:holo 3.5s linear infinite}
+@keyframes holo{from{background-position:120% 0}to{background-position:-120% 0}}
+.m-tapestry .rod{position:absolute;left:12%;right:12%;top:3%;height:4px;background:#c9a56a;border-radius:2px}
+.m-tapestry img{position:absolute;left:18%;top:5%;width:64%;height:92%;object-fit:cover;object-position:50% 30%;box-shadow:0 14px 24px rgba(0,0,0,.55)}
+.rdnote{margin:-4px 0 12px;font:400 19px VT323,monospace;color:var(--tape)}
+.screen .mock{z-index:1}
 .hz:disabled{background:#1b1d1b;color:var(--muted);border-color:#2a2d2a;cursor:default;box-shadow:none}
 
 /* feature broadcast */
@@ -142,6 +153,10 @@ background:repeating-linear-gradient(-45deg,var(--tape) 0 10px,#e6bf00 10px 20px
 
   <div class="sechead"><h2>Now broadcasting</h2><span class="count" id="count"></span></div>
   <div class="tvs" id="tvs"></div>
+
+  <div class="sechead"><h2>Signal from next door</h2><span class="count" id="rdCount"></span></div>
+  <p class="rdnote">INTERCEPTED: DESIGNS FROM ROSEMARY'S FRUITY PUPPY TAROT, CARD ART EXACTLY AS PAINTED.</p>
+  <div class="tvs" id="rdTvs"></div>
 
   <div class="sechead"><h2>Who's on shift</h2><span class="count">3 ON DUTY</span></div>
   <div class="staff">
@@ -206,7 +221,27 @@ journal:`<svg viewBox="0 0 200 200"><rect x="52" y="24" width="104" height="156"
 sticker:`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="68" ${L}/><circle cx="100" cy="100" r="58" fill="none" stroke="${GR}" stroke-width="1.5" stroke-dasharray="4 5"/><g transform="translate(0 2) scale(1)">${ATOM}</g><text x="100" y="150" text-anchor="middle" font-family="VT323" font-size="20" fill="${GR}">SINGULARITY</text></svg>`};
 
 function money(p){return p.price?(String(p.price).startsWith('$')?p.price:'$'+p.price):''}
-function render(products){
+/* Pieces from Rosemary's deck: real colors, the exact card art from rosemary-tarot/cards (copied into art/rosemary/). */
+const MSVG={
+tee:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M62 32 86 22q14 14 28 0l24 10 36 26-18 28-16-8v104H60V78l-16 8-18-28z"/></svg>',
+hoodie:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M64 40q8-28 36-28t36 28l36 22-12 60-14-4v66H54v-66l-14 4-12-60z"/></svg>',
+tote:'<svg viewBox="0 0 200 200"><path d="M76 72q0-46 24-46t24 46" stroke="#cdb48a" stroke-width="7" fill="none"/><path fill="#efe2c6" d="M46 70h108l8 116H38z"/></svg>',
+candle:'<svg viewBox="0 0 200 200"><rect x="58" y="40" width="84" height="20" rx="4" fill="#1a1a1a"/><path fill="#c8761e" d="M62 58h76v118q0 10-10 10H72q-10 0-10-10z"/><path fill="rgba(255,220,150,.35)" d="M68 64h10v112h-10z"/></svg>',
+journal:'<svg viewBox="0 0 200 200"><rect x="52" y="24" width="104" height="156" rx="6" fill="#1c0f2e"/><rect x="52" y="24" width="12" height="156" fill="#120a1d"/></svg>',
+pouch:'<svg viewBox="0 0 200 200"><rect x="30" y="56" width="140" height="100" rx="14" fill="#f4efe8"/><path d="M38 64h124" stroke="#999" stroke-width="3" stroke-dasharray="4 3"/><circle cx="160" cy="64" r="6" fill="#c9a56a"/></svg>'};
+const MON={tee:[36,26,28,40],hoodie:[34,34,32,46],tote:[33,42,34,44],candle:[38,40,24,36],journal:[34,17,56,72],pouch:[40,36,20,30]};
+function mock(kind,src){
+  if(kind==='sticker')return `<div class="mock m-sticker"><img src="${src}" alt=""><div class="holo"></div></div>`;
+  if(kind==='tapestry')return `<div class="mock m-tapestry"><div class="rod"></div><img src="${src}" alt=""></div>`;
+  const [l,t,w,h]=MON[kind];
+  return `<div class="mock">${MSVG[kind]}<img class="on" src="${src}" alt="" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></div>`;
+}
+const RD={
+'hoodie-card-back':['hoodie','art/rosemary/back.webp','Card Back Hoodie','White pullover, the Fruity Puppy card back across the back. S to 2XL.'],
+'tee-card-back':['tee','art/rosemary/back.webp','Card Back Tee','White tee, the Fruity Puppy card back on the chest. S to 2XL.']};
+const RD_PRICE={'hoodie-card-back':'$29.99','tee-card-back':'$17.99'};
+function render(all){
+  const products=all.filter(p=>!RD[p.slot]);
   const P=products.map((p,i)=>({...p,shown:money(p)||LIST_PRICE[p.slot]||'',ch:String(i+2).padStart(2,'0')}));
   const hero=P.find(p=>p.slot==='pullover-hoodie')||P[0];const hk=(COPY[hero.slot]||['tee'])[0];
   document.getElementById('feature').innerHTML=`
@@ -223,12 +258,21 @@ function render(products){
     <div class="knobs"><span><i></i><i></i></span><span class="led">${p.shown}</span></div>
     <button class="hz" data-buy="${p.slot}" disabled style="margin-top:8px">Soon</button>
    </article>`}).join('');
-  P.forEach(p=>{if(!p.checkout_link)return;document.querySelectorAll(`[data-buy="${p.slot}"]`).forEach(b=>{b.disabled=false;b.textContent='Buy';b.onclick=()=>{location.href=p.checkout_link;};});});
+  const rdP=all.filter(p=>RD[p.slot]).map((p,i)=>({...p,shown:money(p)||RD_PRICE[p.slot]||'',ch:String(P.length+2+i).padStart(2,'0')}));
+  document.getElementById('rdCount').textContent=rdP.length+' CHANNELS';
+  document.getElementById('rdTvs').innerHTML=rdP.map(p=>{const [k,img,name,line]=RD[p.slot];return `
+   <article class="tv" data-merch-slot="${p.slot}">
+    <div class="screen" data-art="art/${p.slot}.webp"><span class="ch">CH ${p.ch}</span>${mock(k,img)}</div>
+    <h3>${name}</h3><p>${line}</p>
+    <div class="knobs"><span><i></i><i></i></span><span class="led">${p.shown}</span></div>
+    <button class="hz" data-buy="${p.slot}" disabled style="margin-top:8px">Soon</button>
+   </article>`}).join('');
+  P.concat(rdP).forEach(p=>{if(!p.checkout_link)return;document.querySelectorAll(`[data-buy="${p.slot}"]`).forEach(b=>{b.disabled=false;b.textContent='Buy';b.onclick=()=>{location.href=p.checkout_link;};});});
   /* Real product photos: drop art/<slot>.webp and it fills the screen on its own. */
-  document.querySelectorAll('[data-art]').forEach(el=>{const im=new Image();im.onload=()=>{im.className='photo';im.alt='';el.querySelectorAll('svg,.static,.nosig').forEach(n=>n.remove());el.prepend(im);};im.src=el.dataset.art;});
+  document.querySelectorAll('[data-art]').forEach(el=>{const im=new Image();im.onload=()=>{im.className='photo';im.alt='';el.querySelectorAll('svg,.static,.nosig,.mock').forEach(n=>n.remove());el.prepend(im);};im.src=el.dataset.art;});
 }
 fetch('products.json').then(r=>r.json()).then(c=>render(c.products))
- .catch(()=>render(Object.keys(LIST_PRICE).map(slot=>({slot,title:TITLES[slot]}))));
+ .catch(()=>render(Object.keys(LIST_PRICE).map(slot=>({slot,title:TITLES[slot]})).concat(Object.keys(RD_PRICE).map(slot=>({slot})))));
 
 /* ticker */
 const T=['THIS IS NOT A TEST','OPEN ACROSS ALL TIMELINES','E = MC2','NO REFUNDS AFTER THE EVENT HORIZON','KEEP CLEAR OF THE SHIPS'];

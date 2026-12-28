@@ -64,6 +64,20 @@
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229979ea285700404e028"
+    },
+    {
+      "slot": "tee-card-back",
+      "title": "White Tee, Card Back",
+      "price": "$17.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "hoodie-card-back",
+      "title": "White Pullover Hoodie, Card Back",
+      "price": "$29.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
     }
   ]
 }
