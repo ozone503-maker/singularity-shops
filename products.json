@@ -1,11 +1,11 @@
 {
-  "note": "The Singularity Shops catalog. Merch bot fills price and checkout_link (Stripe) per product Jessie approved these prices 2026-12-27 night. printify_draft_id is the unpublished Printify draft in shop 4867886. Empty checkout_link shows Opening soon.",
+  "note": "The Singularity Shops catalog. Merch bot fills price and checkout_link (Stripe) per product Jessie approved these prices 2026-12-27 night. printify_draft_id is the unpublished Printify draft in shop 4867886. Live Stripe checkout_link is set for the Singularity Shops pieces Jessie approved. Empty checkout_link still shows Opening soon.",
   "products": [
     {
       "slot": "flagship-tee",
       "title": "Singularity Flagship Tee",
       "price": "$17.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/8x2eVdegjgVrbVv09geZ20V",
       "fulfillment": "printify",
       "printify_draft_id": "6b32296ba2207fd3ec0d531e"
     },
@@ -13,7 +13,7 @@
       "slot": "pullover-hoodie",
       "title": "Singularity Pullover Hoodie",
       "price": "$29.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/9B69AT8VZcFbbVv7BIeZ20W",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229776c54c3a7b40a1c24"
     },
@@ -21,7 +21,7 @@
       "slot": "all-timelines-tee",
       "title": "Open Across All Timelines Tee",
       "price": "$17.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/00wfZhgor5cJ6Bb8FMeZ20X",
       "fulfillment": "printify",
       "printify_draft_id": "6b32297ea2207fd3ec0d532e"
     },
@@ -29,7 +29,7 @@
       "slot": "cosmic-bazaar-crewneck",
       "title": "Cosmic Bazaar Crewneck",
       "price": "$25.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/14A00jfknax33oZ4pweZ20Y",
       "fulfillment": "printify",
       "printify_draft_id": "6b322987e030c49df90a059d"
     },
@@ -37,7 +37,7 @@
       "slot": "tote",
       "title": "Singularity Tote",
       "price": "$12.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/bJe7sL7RV20x7Ff2hoeZ20Z",
       "fulfillment": "printify",
       "printify_draft_id": "6b32298ea2207fd3ec0d5336"
     },
@@ -45,7 +45,7 @@
       "slot": "beanie",
       "title": "Singularity Beanie",
       "price": "$19.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/aFa00jegj48FcZz6xEeZ210",
       "fulfillment": "printify",
       "printify_draft_id": "6b32298f6c54c3a7b40a1c36"
     },
@@ -53,7 +53,7 @@
       "slot": "journal",
       "title": "Singularity Hardcover Journal",
       "price": "$11.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/cNicN50ptbB77FfbRYeZ211",
       "fulfillment": "printify",
       "printify_draft_id": "6b32299325b9c9123401a4e1"
     },
@@ -61,7 +61,7 @@
       "slot": "sticker",
       "title": "Singularity Holo Sticker",
       "price": "$8.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/bJebJ1b47cFb5x77BIeZ212",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229979ea285700404e028"
     },
@@ -78,6 +78,54 @@
       "price": "$29.99",
       "checkout_link": "",
       "fulfillment": "printify"
+    },
+    {
+      "slot": "timeline-traveler-tee",
+      "title": "Timeline Traveler Tee",
+      "price": "$17.99",
+      "checkout_link": "https://buy.stripe.com/8x228rb47bB7bVvg8eeZ213",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b323616e030c49df90a1283"
+    },
+    {
+      "slot": "goods-timeline-hoodie",
+      "title": "Goods From Every Timeline Hoodie",
+      "price": "$29.99",
+      "checkout_link": "https://buy.stripe.com/9B6bJ1fkneNj0cNf4aeZ214",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32362270f646c6f80abe72"
+    },
+    {
+      "slot": "singularity-crewneck",
+      "title": "Singularity Crewneck",
+      "price": "$25.99",
+      "checkout_link": "https://buy.stripe.com/aFa7sLgor5cJgbL3lseZ215",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b3236286c54c3a7b40a2755"
+    },
+    {
+      "slot": "portal-certified-mug",
+      "title": "Portal Certified Mug",
+      "price": "$6.99",
+      "checkout_link": "https://buy.stripe.com/4gMdR9gor34B2kV2hoeZ216",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32362c70f646c6f80abe83"
+    },
+    {
+      "slot": "cosmic-bazaar-pouch",
+      "title": "Cosmic Bazaar Zipper Pouch",
+      "price": "$8.99",
+      "checkout_link": "https://buy.stripe.com/3cI3cv3BFdJfaRr6xEeZ217",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32362f25b9c9123401b1f8"
+    },
+    {
+      "slot": "portal-art-print",
+      "title": "Portal Art Print",
+      "price": "$10.99",
+      "checkout_link": "https://buy.stripe.com/aFa14na038oV1gRf4aeZ218",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32363370f646c6f80abe8a"
     }
   ]
 }
