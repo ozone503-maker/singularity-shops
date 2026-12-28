@@ -121,7 +121,7 @@ background:repeating-linear-gradient(-45deg,var(--tape) 0 10px,#e6bf00 10px 20px
 <nav class="mallnav" aria-label="Where you are">
   <a href="https://outletmall.space">&larr; Hallway</a>
   <span>Singularity Shops</span>
-  <a id="navPrev" href="#">&larr; Future Ancients</a>
+  <a id="navPrev" href="#">&larr; Next door</a>
 </nav>
 
 <main>
@@ -174,7 +174,7 @@ background:repeating-linear-gradient(-45deg,var(--tape) 0 10px,#e6bf00 10px 20px
 
 <script>
 /* Mall wiring. Put Future Ancients' address in prev.url and its links light up. Empty url hides them. */
-const MALL={hallway:'https://outletmall.space',prev:{name:'Future Ancients',url:''},next:{name:'',url:''}};
+const MALL={hallway:'https://outletmall.space',prev:{name:'Future Ancients',url:'../future-ancients/'},next:{name:'',url:''}};
 ['navPrev','barPrev','doorPrev'].forEach(id=>{const a=document.getElementById(id);
   if(MALL.prev.url)a.href=MALL.prev.url;else if(id==='doorPrev'){a.removeAttribute('href');}else a.style.display='none';});
 
